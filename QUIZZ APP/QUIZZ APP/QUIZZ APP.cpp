@@ -1,7 +1,13 @@
+
 #include <iostream>
 #include <string>
+#include <vector>
 #include <cctype>
-using namespace std;
+using std::cin;
+using std::cout;
+using std::endl;
+using std::string;
+using std::vector;
 
 // Represents one question in the quiz
 
@@ -9,7 +15,7 @@ class Question
 {
 private:
     string prompt;
-    string choices[3];
+    vector<string> choices;
     char correctAnswer;
 
 public:
@@ -17,9 +23,9 @@ public:
     Question(string p, string c1, string c2, string c3, char answer)
     {
         prompt = p;
-        choices[0] = c1;
-        choices[1] = c2;
-        choices[2] = c3;
+
+        // Store the choices inside a vector
+        choices = { c1, c2, c3 };
 
         // Store the correct answer as an uppercase letter
         correctAnswer = toupper(answer);
@@ -28,10 +34,11 @@ public:
     // Display the question and its choices
     void displayQuestion(int number)
     {
+        cout << "----------------------\n";
         cout << "Q" << number << ": " << prompt << endl;
 
         // Display A, B, and C automatically
-        for (int i = 0; i < 3; i++)
+        for (int i = 0; i < choices.size(); i++)
         {
             cout << char('A' + i) << ". " << choices[i] << endl;
         }
@@ -51,19 +58,20 @@ public:
 };
 
 // Manages the entire quiz
+
 class Quiz
 {
 private:
-    Question* questions;
+    vector<Question> questions;
     int totalQuestions;
     int score;
 
 public:
-    // Receive the question array and its size
-    Quiz(Question q[], int total)
+    // Receive the questions vector
+    Quiz(const vector<Question>& q)
     {
         questions = q;
-        totalQuestions = total;
+        totalQuestions = questions.size();
         score = 0;
     }
 
@@ -94,11 +102,13 @@ public:
             // Check the answer and update the score
             if (questions[i].checkAnswer(answer))
             {
+                cout << "----------------------\n";
                 cout << "Correct!" << endl;
                 score++;
             }
             else
             {
+                cout << "----------------------\n";
                 cout << "Wrong! Correct answer: "
                     << questions[i].getCorrectAnswer() << endl;
             }
@@ -108,14 +118,24 @@ public:
 
         // Display the final score
         cout << "=== Quiz Complete ===\n";
-        cout << "Score: " << score << " / " << totalQuestions << endl;
+        cout << "----------------------\n";
+        cout << "\nScore: " << score << " / " << totalQuestions << endl;
+
+        if (score > totalQuestions / 2)
+        {
+            cout << "\nCONGRATS.....YOU HAVE SUCCEEDED\n";
+        }
+        else
+        {
+            cout << "YOU HAVE FAILED";
+        }
     }
 };
 
 int main()
 {
-    // Create the questions
-    Question questions[] =
+    // Create the questions vector
+    vector<Question> questions =
     {
         Question
         (
@@ -136,11 +156,8 @@ int main()
         )
     };
 
-    // Calculate the number of questions automatically
-    int total = sizeof(questions) / sizeof(questions[0]);
-
     // Create the quiz object and start the quiz
-    Quiz quiz(questions, total);
+    Quiz quiz(questions);
     quiz.start();
 
     return 0;
