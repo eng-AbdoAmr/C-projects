@@ -48,17 +48,17 @@ public:
     }
 
     // Add Grade
-        bool addGrade(string subject, double grade)
-        {
-            for (int i = 0; i < grades.size(); i++)
+            bool addGrade(string subject, double grade)
             {
-                if (grades[i].subject == subject)
-                    return false;
-            }
+                for (int i = 0; i < grades.size(); i++)
+                {
+                    if (grades[i].subject == subject)
+                        return false;
+                }
 
-            grades.push_back({ subject, grade });
-            return true;
-        }
+                grades.push_back({ subject, grade });
+                return true;
+            }
 
     // Calculate Average
     double getAverage() const
